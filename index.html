@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6c9">
+<title>إلى نور ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;display:flex;align-items:center;justify-content:center;font-family:Tahoma,Arial,sans-serif;color:#70243f;text-align:center;background:linear-gradient(135deg,#ffe0e9,#ffb6c9,#f78fb3)}
+.page{display:none;width:min(100%,650px);padding:30px 24px;background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:26px;box-shadow:0 15px 45px #9e315333;animation:show .7s ease}
+.page.active{display:block}
+h1{color:#d6336c;margin-top:8px}
+p{line-height:2}
+.heart{font-size:42px}
+input{width:100%;max-width:360px;padding:14px;margin:14px auto;border:2px solid #ff9db8;border-radius:14px;font-size:18px;text-align:center}
+button{border:0;border-radius:30px;padding:14px 28px;margin:12px 5px;background:#d6336c;color:white;font-size:17px;cursor:pointer}
+button:active{transform:scale(.98)}
+#message{white-space:pre-wrap;text-align:right;line-height:2.2;font-size:18px;min-height:180px}
+.date{font-size:clamp(28px,7vw,42px);font-weight:bold;color:#d6336c;margin:25px 0}
+#error{color:#b4234d}
+@keyframes show{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<section class="page active" id="lock">
+  <div class="heart">❤️</div>
+  <h1>في رسالة مخصوص ليكي يا نور</h1>
+  <p>اكتبي الباسورد عشان تفتحي رسالتك</p>
+  <input id="password" type="password" placeholder="الباسورد" autocomplete="off">
+  <br><button onclick="unlock()">افتحي الرسالة ❤️</button>
+  <p id="error"></p>
+</section>
+
+<section class="page" id="letter">
+  <div class="heart">💗</div>
+  <h1>إلى نور</h1>
+  <p id="message"></p>
+  <button onclick="showPage('memories')">كمّلي ❤️</button>
+</section>
+
+<section class="page" id="memories">
+  <div class="heart">💕</div>
+  <h1>فاكرة اليوم ده؟</h1>
+  <p>اليوم اللي بدأت فيه حكايتنا</p>
+  <div class="date">08 / 05 / 2026</div>
+  <p>من اليوم ده بدأت حكاية ليها مكانة خاصة عندي، وكل ذكرى حلوة معاكي غالية على قلبي.</p>
+  <h2>بحبك يا نورتي ❤️</h2>
+  <button onclick="showPage('letter')">ارجعي للرسالة</button>
+</section>
+
+<script>
+const PASSWORD = "8/5/2026";
+const loveMessage = "بحبك وكلمه بحبك دي الكلمه الوحيده الي عمري ما كنت كداب فيها انا اه سعات بكدب في حجات بس الكلمه دي عمرها ما كانت كدبه ولله يا نور انا عمري ما فكرت في غيرك وبحبك اوي يبنتي وفعلا فعلا انا قلبي مليان بيكي من اول يوم شوفتك في ساعت الحفله لو تفتكري كنتي قمر وكل يوم ونا معاكي بتبقي احلي ف عمري ما هشوف غيرك اصلا ولما بغلط اعتبريها بشوف غلاوتك عندي يستي وبلاش نشيل من بعض اصل هقولك انا ونتي لي بعض لو حصل ايه وكمان مين هيستحمل هبلك وعبطتك غيري ها ف وكمان الحلاوه دي لازم تكون ليا انا وبس ف المهم فكك من كل الكلام ده بق فعلا انا بحبك اوي يا نورتي ❤";
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+function unlock(){
+  const entered=document.getElementById("password").value;
+  if(entered===PASSWORD){
+    showPage("letter");
+    typeMessage();
+  }else{
+    document.getElementById("error").textContent="الباسورد مش صح، جربي تاني ❤️";
+  }
+}
+function typeMessage(){
+  const box=document.getElementById("message");
+  box.textContent="";
+  let i=0;
+  function write(){
+    if(i<loveMessage.length){
+      box.textContent+=loveMessage.charAt(i++);
+      setTimeout(write,48);
+    }
+  }
+  write();
+}
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlock();
+});
+</script>
+</body>
+</html>
